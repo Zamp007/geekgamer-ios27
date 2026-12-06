@@ -1,0 +1,24 @@
+<svg  width="87" height="87" viewBox="0 0 87 87" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path  d="M10 43H77" stroke="#ffffff" stroke-width="0.5" />
+    <path  d="M44 10L44 77" stroke="#ffffff" stroke-width="0.5" />
+    <circle id="rocBorder" cx="44" cy="43" r="33.5" stroke="#ffffff" />
+    <circle id="up" cx="44" cy="4" r="3.5" stroke="#ffffff" />
+    <path d="M44 3L46 5L43.9999 4.33333L42 5L44 3Z" fill="#ffffff" />
+    <circle id="down" cx="44" cy="83" r="3.5" stroke="#ffffff" />
+    <path d="M44 84L46 82L43.9999 82.6667L42 82L44 84Z" fill="#ffffff" />
+    <circle id="right" cx="83" cy="43" r="3.5" stroke="#ffffff" />
+    <path d="M84 43L82 45L82.6667 42.9999L82 41L84 43Z" fill="#ffffff" />
+    <circle id="left" cx="4" cy="43" r="3.5" stroke="#ffffff" />
+    <path d="M3 43L5 45L4.33333 42.9999L5 41L3 43Z" fill="#ffffff" />
+    <path id="lt" d="M9.73728 11.7373V17.212L11.5624 13.562L15.2119 11.7373L9.73728 11.7373Z"
+        fill="#ffffff" />
+    <path id="rt" d="M78.6866 11.7373V17.212L76.8615 13.562L73.2119 11.7373L78.6866 11.7373Z"
+        fill="#ffffff" />
+    <path id="lb" d="M9.52536 74.4746V68.9999L11.3504 72.6499L15 74.4746L9.52536 74.4746Z" fill="#ffffff" />
+    <path id="rb" d="M78.4746 74.4746V68.9999L76.6496 72.6499L73 74.4746L78.4746 74.4746Z" fill="#ffffff" />
+<!--    <path d="M41 43H47" stroke="#FF0000" stroke-width="2"/>-->
+<!--    <path d="M44 40L44 46" stroke="#FF0000" stroke-width="2"/>-->
+    <circle id="rockerKey"  cx="44" cy="43" r="8" fill="#ffffff" bigR="34" fill-opacity="0.6" />
+    <circle id="rocker" cx="44" cy="43" r="5" fill="#ffffff" bigR="34" />
+
+</svg>

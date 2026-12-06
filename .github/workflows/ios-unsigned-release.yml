@@ -1,0 +1,128 @@
+name: iOS Unsigned Release IPA (GBox Ready)
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Tag da Release (ex: v2.0.0-ios27-pg9116)'
+        required: true
+        default: 'v2.0.0-ios27-pg9116'
+        type: string
+      publish_release:
+        description: 'Publicar GitHub Release automaticamente com a IPA anexada'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  build-unsigned-ipa:
+    name: Build Unsigned iOS IPA (macOS)
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Verify Toolchain Versions
+        run: |
+          flutter --version
+          xcodebuild -version
+          pod --version
+
+      - name: Generate Fresh Flutter iOS Xcode Skeleton
+        run: |
+          rm -rf ios
+          flutter create --platforms=ios --org com.geekwon --project-name geekgamer .
+          rm -f test/widget_test.dart
+          git checkout -- pubspec.yaml lib/ test/ README.md || true
+
+      - name: Integrate Native iOS 27 Swift Engine, PG-9116 Assets & Unsigned Release Settings
+        run: |
+          POD_RUBY="$(head -n 1 "$(which pod)" | sed 's/^#!//')"
+          echo "Using Ruby from CocoaPods: $POD_RUBY"
+          if $POD_RUBY -e "require 'xcodeproj'" 2>/dev/null; then
+            $POD_RUBY scripts/prepare_ios_project.rb
+          else
+            gem install --user-install xcodeproj --no-document
+            export GEM_HOME="$(ruby -e 'puts Gem.user_dir')"
+            export PATH="$GEM_HOME/bin:$PATH"
+            ruby scripts/prepare_ios_project.rb
+          fi
+
+      - name: Install Flutter Dependencies
+        run: flutter pub get
+
+      - name: Analyze & Run Unit Tests
+        run: |
+          flutter analyze --no-fatal-infos
+          flutter test
+
+      - name: Install CocoaPods Dependencies
+        working-directory: ios
+        run: pod install --repo-update
+
+      - name: Build Unsigned iOS Release App
+        run: flutter build ios --release --no-codesign
+
+      - name: Resolve Release Tag & Package Unsigned IPA for GBox
+        id: package
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ github.event.inputs.release_tag }}"
+          elif [[ "${{ github.ref }}" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            TAG="v2.0.0-${GITHUB_SHA::7}"
+          fi
+          IPA_NAME="Geekgamer-iOS27-PG9116-${TAG}-unsigned.ipa"
+          chmod +x scripts/build_unsigned_ipa.sh
+          ./scripts/build_unsigned_ipa.sh "$IPA_NAME"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "ipa_name=$IPA_NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Upload Unsigned IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Geekgamer-iOS27-PG9116-unsigned-ipa
+          path: |
+            dist/*.ipa
+            dist/*.sha256
+          retention-days: 30
+
+      - name: Publish GitHub Release with Unsigned IPA
+        if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && github.event.inputs.publish_release == true)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.package.outputs.tag }}
+          name: Geekgamer iOS 27 + iPega PG-9116 (${{ steps.package.outputs.tag }})
+          draft: false
+          prerelease: false
+          body: |
+            ## Geekgamer Reconstruído — IPA Sem Assinatura (Pronta para GBox)
+
+            - **Suporte nativo iOS 27**: reconhecimento de teclado (`GCKeyboard`), mouse (`GCMouse` com raw delta X/Y, scroll e 5 botões) e `prefersPointerLocked` (Pointer Lock).
+            - **iPega PG-9116**: detecção BLE automática (`FFF0`/`FFE0`/`AE40`/`1812`), esquema vetorial dedicado, Modo Throne KBM, Direct Play, Smart Recoil, Macros, 8 slots onboard e OTA.
+            - **Todas as demais funções**: controles ZJ-MB05/MB07/GP05/AB05/AB08/M20/GM7/JG07B, HY_HITBOX (SOCD + trava torneio + OLED), Touchpad PS/NS, Curvas Bézier, Gatilhos, Vibração, Giroscópio e Compartilhamento por código.
+
+            ### Como instalar via GBox
+            1. Baixe o arquivo `.ipa` abaixo diretamente no iPhone/iPad.
+            2. Abra o arquivo no **GBox** (ou importe pelo menu de IPA do GBox).
+            3. Assine com seu certificado no GBox e instale normalmente.
+          files: |
+            dist/${{ steps.package.outputs.ipa_name }}
+            dist/${{ steps.package.outputs.ipa_name }}.sha256

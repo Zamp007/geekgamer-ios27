@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E2433"/>
+      <stop offset="100%" stop-color="#0F131C"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#2979FF"/>
+    </linearGradient>
+  </defs>
+  <!-- Main PG-9116 Converter Dock Body -->
+  <rect x="24" y="34" width="272" height="132" rx="18" fill="url(#bodyGrad)" stroke="#38BDF8" stroke-width="2.5"/>
+  <!-- Accent LED Strip -->
+  <rect x="44" y="46" width="232" height="5" rx="2.5" fill="url(#accentGrad)"/>
+  <!-- Brand Title -->
+  <text x="160" y="76" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="1.5">iPEGA PG-9116</text>
+  <text x="160" y="94" fill="#94A3B8" font-family="sans-serif" font-size="10" text-anchor="middle">BT 5.0 KEYBOARD &amp; MOUSE CONVERTER • iOS 27 READY</text>
+  <!-- USB-A Keyboard Port -->
+  <rect x="46" y="112" width="54" height="26" rx="5" fill="#0B0F17" stroke="#475569" stroke-width="1.5"/>
+  <rect x="54" y="121" width="38" height="8" rx="2" fill="#38BDF8" opacity="0.8"/>
+  <text x="73" y="152" fill="#CBD5E1" font-family="sans-serif" font-size="9" text-anchor="middle">USB KB</text>
+  <!-- USB-A Mouse Port -->
+  <rect x="114" y="112" width="54" height="26" rx="5" fill="#0B0F17" stroke="#475569" stroke-width="1.5"/>
+  <rect x="122" y="121" width="38" height="8" rx="2" fill="#22C55E" opacity="0.8"/>
+  <text x="141" y="152" fill="#CBD5E1" font-family="sans-serif" font-size="9" text-anchor="middle">USB MOUSE</text>
+  <!-- USB-C Power Port -->
+  <rect x="182" y="115" width="40" height="20" rx="10" fill="#0B0F17" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="190" y="123" width="24" height="4" rx="2" fill="#F59E0B"/>
+  <text x="202" y="152" fill="#CBD5E1" font-family="sans-serif" font-size="9" text-anchor="middle">5V PWR</text>
+  <!-- Status LEDs -->
+  <circle cx="244" cy="125" r="5" fill="#22C55E"/>
+  <circle cx="262" cy="125" r="5" fill="#38BDF8"/>
+  <text x="253" y="152" fill="#94A3B8" font-family="sans-serif" font-size="8" text-anchor="middle">BT / HID</text>
+</svg>

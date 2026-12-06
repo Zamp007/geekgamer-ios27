@@ -1,0 +1,49 @@
+name: geekgamer
+description: >-
+  Reconstructed Geekgamer iOS/Flutter companion app with full iOS 27 native
+  mouse & keyboard recognition (GCMouse/GCKeyboard/PointerLock), iPega PG-9116
+  hardware support, and complete Gamepad/Throne/DirectPlay/Touchpad/Hitbox/OTA features.
+publish_to: 'none'
+version: 2.0.0+27
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+  flutter: '>=3.27.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_blue_plus: ^1.35.3
+  flutter_svg: ^2.0.17
+  shared_preferences: ^2.3.5
+  dio: ^5.8.0+1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/
+    - assets/images/
+    - assets/images/roc/
+    - assets/images/gameSrc/
+    - assets/images/text/
+    - assets/images/ios_guide/
+    - assets/images/throne_zoom/
+    - assets/images/touchpad_svg/
+  fonts:
+    - family: OPPOSans
+      fonts:
+        - asset: assets/fonts/OPPOSans20-ExtraLight.ttf
+    - family: GeekIconFont
+      fonts:
+        - asset: assets/fonts/iconfont.ttf
+    - family: KeyboardFont
+      fonts:
+        - asset: assets/fonts/keyboard_font.ttf
